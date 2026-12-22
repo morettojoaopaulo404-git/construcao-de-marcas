@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: redesign-protege-ativos
+expected_outcome: |
+  Avalia os ativos conhecidos e recomenda evolução, com um plano.

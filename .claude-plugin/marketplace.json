@@ -1,0 +1,12 @@
+{
+  "name": "construcao-de-marcas",
+  "description": "Skill de construção de marcas",
+  "owner": { "name": "Equipe de construção de marcas" },
+  "plugins": [
+    {
+      "name": "construcao-de-marcas",
+      "source": "./",
+      "description": "Planeja, idealiza e constrói marcas, empresas, produtos e designs novos."
+    }
+  ]
+}
