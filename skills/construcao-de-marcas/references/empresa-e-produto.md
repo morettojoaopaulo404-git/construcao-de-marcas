@@ -18,6 +18,30 @@ Marca boa não salva negócio ou produto errado. Use este guia dentro das Fases 
 
 **Conta da unidade:** preço − custo de entregar − custo de conquistar o cliente. Use os números da pessoa. Se ela não tiver, monte a conta com campos vazios ou com exemplo marcado como exemplo.
 
+## Como chega ao cliente
+
+Uma marca linda que ninguém sabe como comprar não está pronta. Responda antes do logo, porque quem paga muda a mensagem e o lugar da compra vira ponto de contato.
+
+**1. Quem é quem.** Quem usa, quem decide e quem paga podem ser pessoas diferentes. Cada uma tem a própria dor e precisa de uma mensagem. Procure se alguém já é obrigado a pagar por isso (lei, convenção coletiva, contrato): é o dinheiro mais fácil de alcançar. Leia o documento original e as exceções, não só o resumo.
+
+**2. Como contrata.**
+
+| Jeito | Serve quando | Cuidado |
+|---|---|---|
+| Avulso | Compra rara ou de impulso | Entrega de uma unidade pode comer a margem |
+| Kit ou atacado | Uso repetido, entrega cara | Exige espaço e dinheiro na hora |
+| Assinatura | Uso previsível | Cancelar tem que ser fácil |
+| Contrato com empresa | Um paga por muitos | Prazo e atraso de pagamento |
+| Consignado ou equipamento no local | O uso acontece no lugar do cliente | Perda, furto e manutenção |
+
+**3. Por onde chega.** Passe por todos: venda direta, WhatsApp, site, loja própria, retirada, ponto parceiro, aplicativo de entrega, marketplace, varejo, distribuidor. Para cada um: o cliente já está lá? Quanto fica com o canal? Quem entrega? O produto aguenta o caminho (frio, peso, quebra)? Classifique em **agora, em seguida, mais tarde e não**, com o motivo. Comece com um ou dois.
+
+**4. O caminho completo.** Descubra, peça, pague, receba, use, repita, reclame, cancele. Escreva quem faz o quê em cada passo e com que dia ou hora. Ache o **gargalo do uso**, o ponto onde tudo trava (fila do micro-ondas, tomada, elevador), e faça a conta dele.
+
+**5. A conta do canal.** Preço − taxa do canal − entrega ÷ unidades por parada. Compare os canais com o mesmo exemplo. Taxa vem de fonte com data.
+
+**6. Etapas.** Do primeiro cliente feito à mão até o varejo, com o sinal que libera cada passo.
+
 ## Teste a suposição mais arriscada primeiro
 
 | Dúvida | Teste barato |
@@ -61,4 +85,7 @@ Liste e indique quem resolve. Não dê parecer.
 
 - [ ] A suposição mais arriscada está escrita, com um teste e um número para decidir.
 - [ ] A conta da unidade existe, com números reais ou campos em aberto.
+- [ ] Está escrito quem usa, quem decide e quem paga.
+- [ ] Dá para explicar em quatro passos como a pessoa contrata, recebe e usa.
+- [ ] Cada canal está em agora, em seguida, mais tarde ou não, com motivo e conta.
 - [ ] A primeira versão cumpre a promessa da marca sem os itens "para depois".

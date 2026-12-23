@@ -100,6 +100,20 @@ Oferta em uma linha:
 Redução de risco:
 ```
 
+## 4b. Como chega ao cliente (empresa ou produto novo)
+
+```
+Usa:              Decide:              Paga:
+Como contrata (avulso, kit, assinatura, contrato):
+Em quatro passos: 1.      2.      3.      4.
+Gargalo do uso e a conta dele:
+Cancelar, trocar, reclamar:
+```
+
+| Quando (agora / em seguida / mais tarde / não) | Canal | Quem entrega | Fica com o canal | Motivo |
+|---|---|---|---|---|
+| | | | | |
+
 ## 5. Nome (fase 4)
 
 Gere de 50 a 100 nomes em cinco tipos (descritivo, sugestivo, inventado com raiz, metáfora, fundador ou sigla). Passe os 5 melhores:

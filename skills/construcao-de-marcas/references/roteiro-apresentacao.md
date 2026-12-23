@@ -38,10 +38,10 @@ Modelo tirado de um reel que mostra a apresentação de uma marca fictícia de c
 | 21 | Slogan no palco | Telão ou outdoor com escala humana | Palavra dona |
 | 22 | Painel e próximos passos | Todas as peças juntas; o que falta checar | Honestidade com o cliente |
 
-**Versão curta (modo rápido, 8 telas):** 1 capa, 2 problema, 5 posicionamento, 11 logo, 14 paleta, 15 tipografia, 18 produto no mundo, 22 painel e próximos passos. Se for empresa nova, o teste da suposição mais arriscada entra na tela 22, porque é ele que decide o próximo passo.
+**Versão curta (modo rápido, 8 telas):** 1 capa, 2 problema, 5 posicionamento, 11 logo, 14 paleta, 15 tipografia, 18 produto no mundo, 22 painel e próximos passos. Em empresa ou produto novo, entra mais uma, "Como funciona", logo depois do posicionamento: em quatro passos, quem contrata, como chega, como usa e como paga. Se for empresa nova, o teste da suposição mais arriscada entra na tela 22, porque é ele que decide o próximo passo.
 
 **Produto novo:** depois de "Oferta", mostre o produto e a tarefa que ele resolve; troque "Plataforma" pela relação com a marca-mãe quando houver endosso.
-**Empresa nova:** depois de "Oferta", uma tela de como ganha dinheiro e o teste da suposição mais arriscada.
+**Empresa nova:** depois de "Oferta", telas de como funciona, quem paga, jeitos de contratar, canais em ordem, a conta e o teste da suposição mais arriscada.
 
 ## Detalhes de cada tela
 

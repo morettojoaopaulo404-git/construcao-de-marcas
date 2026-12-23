@@ -32,7 +32,7 @@ A memória das pessoas funciona com três regras, e a marca inteira se apoia nel
 - `references/principios.md`: frases de grandes autores com o grau de confiança da atribuição.
 - `references/modelos.md`: os quadros que cada fase preenche.
 - `references/roteiro-apresentacao.md`: a apresentação final, tela por tela.
-- `references/empresa-e-produto.md`: ideia de negócio, teste, preço e primeira versão, quando nasce uma empresa ou um produto.
+- `references/empresa-e-produto.md`: ideia de negócio, como chega ao cliente, teste, preço e primeira versão, quando nasce uma empresa ou um produto.
 - `references/experiencia-e-lancamento.md`: pontos de contato, ritual e plano de 90 dias.
 - `references/ferramentas.md`: qual skill, plugin ou conector usar em cada entrega.
 - `references/pesquisa/`: os quatro dossiês completos, com todas as fontes. Consulte quando precisar de profundidade, de um número ou de uma fonte.
@@ -64,7 +64,7 @@ Se já existe manual, logo ou guia da marca-mãe, leia antes e respeite.
 
 ## Escolha o modo
 
-**Modo rápido** (uma conversa, para começar já): faça as 7 perguntas do "Cartão de marca" (`modelos.md`, item 0), preencha a página de plataforma, gere 3 nomes (se faltar), 3 conceitos de logo, uma paleta nomeada, a fonte, 5 slogans e uma apresentação curta de 8 telas. Diga o que ficou de fora e ofereça o modo completo.
+**Modo rápido** (uma conversa, para começar já): faça as 7 perguntas do "Cartão de marca" (`modelos.md`, item 0), preencha a página de plataforma, gere 3 nomes (se faltar), 3 conceitos de logo, uma paleta nomeada, a fonte, 5 slogans e uma apresentação curta de 8 telas (9 em empresa ou produto novo, com "Como funciona"). Diga o que ficou de fora e ofereça o modo completo.
 
 **Modo completo** (marca para valer): as 8 fases abaixo, com os portões. Use quando a marca vai ao mercado, quando é redesign ou quando a pessoa pedir profundidade.
 
@@ -104,6 +104,7 @@ Faça:
 - **Pontos de entrada na categoria (Romaniuk):** liste as situações em que alguém precisa da categoria (por quê, quando, onde, com quem, sentindo o quê). Filtre pelos 3 Cs: credibilidade, competitividade, comunalidade. Fique com 5 a 8. Toda comunicação vai amarrar a marca a esses momentos.
 - **Inimigo:** o hábito, a situação ou a frustração contra a qual a marca luta e que o cliente também detesta (Nubank e a burocracia, Liquid Death e o plástico).
 - **Oferta (Hormozi):** resultado sonhado, por que acreditar, rapidez, pouco esforço; e uma redução de risco.
+- **Como chega ao cliente** (empresa ou produto novo): quem usa, decide e paga; como contrata (avulso, kit, assinatura, contrato); por onde chega e em que ordem; o passo a passo até usar e repetir. Vale também no modo rápido, em versão curta. Guia em `references/empresa-e-produto.md`.
 - **Arquitetura (Aaker):** se há marca-mãe, decida entre marca única, submarca, endosso ("Produto, uma solução Mãe") ou marca independente. Marca única ou endosso é o padrão; marca independente precisa de motivo forte e verba.
 
 Portão:
@@ -111,6 +112,7 @@ Portão:
 - [ ] Há uma palavra dona e de 5 a 8 pontos de entrada priorizados.
 - [ ] A oferta tem as quatro alavancas e uma redução de risco.
 - [ ] A arquitetura está decidida, com o motivo.
+- [ ] Em empresa ou produto novo: quem lê entende como compra, recebe e paga.
 
 ## Fase 3. Plataforma de marca (a alma)
 
