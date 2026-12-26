@@ -1,4 +1,4 @@
-# Roteiro de teste do Cabe com 10 famílias
+# Roteiro de teste do Dá e Sobra com 10 famílias
 
 Cada conversa dura cerca de 40 minutos, com uma pessoa por vez. Use o seu celular, com o protótipo aberto.
 
@@ -62,8 +62,8 @@ Entregue o celular e leia uma tarefa por vez. **Não ajude nem explique.** Se a 
 |---|---|---|
 | A | "Monte a lista do mês para a sua casa." | Chega à lista pronta |
 | B | "O que esta tela está te dizendo?" | Explica quanto sobra ou falta e o que é a sacola |
-| C | "Você quer levar algo de que gosta. Descubra se dá e coloque na lista." | Adiciona o item e entende se cabe |
-| D | "Coloque mais coisas até passar do valor. Agora resolva." | Volta a caber, por qualquer caminho |
+| C | "Você quer levar algo de que gosta. Descubra se dá e coloque na lista." | Adiciona o item e entende se dá |
+| D | "Coloque mais coisas até passar do valor. Agora resolva." | Volta a dar, por qualquer caminho |
 | E | "Descubra em qual mercado esta lista sai mais barata." | Abre a comparação de mercados |
 | F | "Você está no mercado. Pegue três itens. Um deles está com outro preço. Depois encerre a compra." | Marca, muda o preço e fecha a compra |
 | G | "Um item que você comprou acabou em casa. O que você faz?" | Usa "Acabou" ou "Já acabou" na tela Em casa |
@@ -77,7 +77,7 @@ Se a pessoa cozinha para vender, peça também: "Mostre onde você cuidaria das 
 2. O que foi mais útil? O que você tiraria?
 3. O que faria você parar de usar depois de um mês?
 4. O app imagina quando algo acabou e devolve para a lista. Isso ajuda ou incomoda? Por quê?
-5. O que você pensa ao ouvir o nome "Cabe"?
+5. O que você pensa ao ouvir o nome "Dá e Sobra"?
 
 **Não pergunte "você usaria?" nem "gostou?".** Quase todo mundo diz sim por educação.
 
@@ -148,8 +148,8 @@ Faça com 3 a 5 famílias que assumiram o compromisso.
 |---|---|---|---|
 | A. Montar a lista | | | |
 | B. Entender a tela | | | |
-| C. Ver se cabe | | | |
-| D. Fazer caber | | | |
+| C. Ver se dá | | | |
+| D. Ajustar a lista | | | |
 | E. Comparar mercados | | | |
 | F. Comprar e fechar | | | |
 | G. Repor o que acabou | | | |
