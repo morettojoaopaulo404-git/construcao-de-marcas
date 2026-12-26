@@ -4,7 +4,7 @@
 - Seguir para a programação sem o teste com 10 famílias (decisão de 26/12/2026).
 - O nome Cabe foi descartado: já existe um app de finanças com esse nome na App Store e no Google Play.
 
-- Nome: Dá e Sobra, escolhido em 26/12/2026.
+- Nome: Dá e Sobra, escolhido em 26/12/2026 e reaberto no mesmo dia. Segue como provisório no protótipo.
 - Logo: "á" com acento amarelo, aplicado como parte do nome recomendado. Arquivos em `logos/`.
 
 ## Proposto
@@ -17,6 +17,12 @@
 - Dá e Sobra e Sacoleta: nada com o nome exato nas duas lojas. Perto de Dá e Sobra existe o app Quanto Sobra (finanças).
 - Descartados por já existirem como app: Feirou, FazFeira, Faltô, Fecha Mês, Acabou, Cumbuca, Moringa, Barriga Cheia, Antes do Caixa.
 - Concorrente novo: Antes do Caixa (total da compra na hora, lê etiqueta, Premium a R$ 4,99/mês, 50+ downloads no Google Play).
+
+## Terceira leva: nomes com imagem (26/12/2026), em `nomes.html`
+- Chuchu (recomendado), Dúzia, Saúva, É Batata, Tantinho.
+- .com.br com dono: chuchu, duzia, sauva, tantinho. Sem registro na consulta: prachuchu, chuchuapp, duziaapp, appsauva, ebatata, tantinhoapp.
+- Chuchu: existe o ChuChu TV (canal infantil); conferir no INPI. Tantinho: nada nas lojas.
+- Descartado: Ufa (existe a fintech Uffa).
 
 ## A checar
 - INPI e redes sociais para o nome escolhido.
