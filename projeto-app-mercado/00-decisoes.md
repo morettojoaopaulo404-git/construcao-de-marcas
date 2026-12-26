@@ -4,8 +4,9 @@
 - Seguir para a programação sem o teste com 10 famílias (decisão de 26/12/2026).
 - O nome Cabe foi descartado: já existe um app de finanças com esse nome na App Store e no Google Play.
 
-- Nome: Dá e Sobra, escolhido em 26/12/2026 e reaberto no mesmo dia. Segue como provisório no protótipo.
-- Logo: "á" com acento amarelo, aplicado como parte do nome recomendado. Arquivos em `logos/`.
+- Nome: Chuchu, escolhido em 26/12/2026. Substitui Dá e Sobra.
+- Logo e personagem: `logos/chuchu/`. Os SVGs soltos em `logos/` são da proposta anterior.
+- Marca completa e protótipo: `prototipos/chuchu/`.
 
 ## Proposto
 - Posição: lista pronta a partir do dinheiro disponível, sem exigir histórico.

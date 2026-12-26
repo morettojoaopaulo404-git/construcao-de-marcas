@@ -1,4 +1,4 @@
-# Roteiro de teste do Dá e Sobra com 10 famílias
+# Roteiro de teste do Chuchu com 10 famílias
 
 Cada conversa dura cerca de 40 minutos, com uma pessoa por vez. Use o seu celular, com o protótipo aberto.
 
@@ -77,7 +77,7 @@ Se a pessoa cozinha para vender, peça também: "Mostre onde você cuidaria das 
 2. O que foi mais útil? O que você tiraria?
 3. O que faria você parar de usar depois de um mês?
 4. O app imagina quando algo acabou e devolve para a lista. Isso ajuda ou incomoda? Por quê?
-5. O que você pensa ao ouvir o nome "Dá e Sobra"?
+5. O que você pensa ao ouvir o nome "Chuchu"?
 
 **Não pergunte "você usaria?" nem "gostou?".** Quase todo mundo diz sim por educação.
 
