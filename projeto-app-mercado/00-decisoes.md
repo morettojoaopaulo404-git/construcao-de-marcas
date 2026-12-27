@@ -18,7 +18,8 @@
 - Banco próprio na Supabase, projeto `chuchu`, São Paulo, plano gratuito, separado dos outros projetos. Estrutura em `banco/`.
 - Conta é opcional. Convite de 8 letras e números, vale 2 dias e serve para uma pessoa; até 8 pessoas por lista.
 - Medição: só abriu, montou lista e fechou compra, uma vez por dia. Resumo por mês em `private.uso_por_mes`.
-- Falta: liberar o cadastro no painel (hoje exige confirmação por e-mail, que o plano atual só envia para a equipe), serviço de e-mail próprio, recuperação de senha e contato de quem responde pelos dados na página de privacidade.
+- Cadastro aberto em 27/12/2026, sem confirmação por e-mail, só para teste com conhecidos. Religar "Confirm email" antes de divulgar.
+- Falta: serviço de e-mail próprio, recuperação de senha e contato de quem responde pelos dados na página de privacidade.
 - No plano gratuito, o banco pode ser pausado se ficar sem uso.
 
 ## Fontes de preço por região
