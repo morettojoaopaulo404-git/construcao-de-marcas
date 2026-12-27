@@ -3,6 +3,7 @@ import {SECAO,CURTO,DIETA,NEGOCIO,PRODUTOS} from './catalogo.js';
 import {ic,FACE,LOGO} from './desenhos.js';
 import {KEY,S,troca,novo,valido,day,P,X,bud,preco,pi,anota,tot,custo,left,opcoes,build,find,put,swaps,fit,daysLeft,tick,acabou,aindaTem,fecha} from './motor.js';
 import * as lugar from './lugares.js';
+import * as conta from './conta.js';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=v=>'R$ '+Math.abs(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -11,7 +12,7 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const num=s=>{s=String(s).trim();if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');return Math.max(0,parseFloat(s)||0)};
 const SB=l=>l<0?`Passou ${R0(l)}`:l<1?'Deu certinho':`${l<1.5?'Sobra':'Sobram'} ${R0(l)}`;
 let U=null,tm,q='',achados=null,aviso='',buscando=0,instalar=null;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{say('Sem espaço para guardar a lista neste aparelho.')}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));conta.guardaBase();logo()}catch{say('Sem espaço para guardar a lista neste aparelho.')}};
 const act=(f,msg)=>{U=JSON.stringify(S);f();draw();if(msg)say(msg,1)};
 function say(m,un){clearTimeout(tm);$('toast').innerHTML=`<div class="toast"><p>${esc(m)}</p>${un?'<button data-a="undo">Desfazer</button>':''}</div>`;tm=setTimeout(()=>$('toast').innerHTML='',6000)}
 const val=i=>{const e=preco(i.id);return (e.de=='estimativa'?'cerca de ':'')+R(e.p)};
@@ -42,11 +43,11 @@ async function procura(f){
  catch(e){aviso=e?.code==1?'A localização está bloqueada neste aparelho. Escreva o bairro.':e?.code?'Não consegui achar sua localização. Escreva o bairro.':'A busca não respondeu. Tente de novo ou adicione pelo nome.'}
  buscando=0;pinta()}
 const pinta=()=>{const e=$('perto');if(e)e.outerHTML=qPerto()};
-const nId=()=>'m'+(Math.max(0,...Object.keys(S.ms).map(k=>+k.slice(1)||0))+1);
+const nId=()=>conta.quem()?'m'+Date.now()+Math.floor(Math.random()*1e4):'m'+(Math.max(0,...Object.keys(S.ms).map(k=>+k.slice(1)||0))+1);
 const mercado=(n,rua='',km=null)=>{const id=nId();S.ms[id]={id,n,rua,km,go:null,ent:0,taxa:0,min:0,livre:0,mais:0};for(const c of['casa','venda'])S.L[c].mk??=id;return id};
 function onb(){
  const n=S.step,N=['Seu dinheiro','Sua comida','Seu mercado'];
- $('top').innerHTML=`<div class="row sp" style="min-height:44px">${LOGO}${n>1?`<button class="pill" data-a="prev">Voltar</button>`:''}</div><div class="bag steps" role="img" aria-label="Etapa ${n} de 3: ${N[n-1]}">${N.map((t,i)=>`<div class="${i<n?'on':''}">${t}</div>`).join('')}</div>`;
+ $('top').innerHTML=`<div class="row sp" style="min-height:44px">${LOGO}${n>1?`<button class="pill" data-a="prev">Voltar</button>`:conta.quem()?'':'<button class="pill" data-a="conta" data-id="entrar">Já tenho conta</button>'}</div><div class="bag steps" role="img" aria-label="Etapa ${n} de 3: ${N[n-1]}">${N.map((t,i)=>`<div class="${i<n?'on':''}">${t}</div>`).join('')}</div>`;
  $('main').innerHTML=[qBud,qDiet,qLoc][n-1]();
  $('foot').className='foot';$('foot').innerHTML=`<button class="go" data-a="next">${n<3?'Continuar':'Montar minha lista'}</button>`}
 function vLista(){
@@ -64,10 +65,28 @@ function vCasa(){
  const L=S.pan.filter(x=>x.ctx=='casa'||S.biz).sort((a,b)=>daysLeft(a)-daysLeft(b)),n=L.filter(x=>x.r).length;
  $('top').innerHTML=`<h1 class="big" style="margin-top:4px">${L.length?n?`${n} ${n>1?'itens acabaram':'item acabou'}`:'Tudo certo em casa':'O que tem em casa'}</h1><p class="sub">${S.rep?'O que acaba volta sozinho para a lista.':'A reposição está desligada. Toque em Acabou para repor.'}</p>`;
  $('main').innerHTML=L.length?`<ul>${L.map(x=>{const p=P(x.id),d=daysLeft(x),k=S.pan.indexOf(x);return `<li style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="row sp"><b style="font-size:17px;font-weight:600">${esc(p.n)}${x.ctx=='venda'?' <span class="mute sm">(para vender)</span>':''}</b><span class="mute">${x.r?'Na lista':d<=0?'Deve ter acabado':d==1?'Acaba amanhã':`Dura uns ${d} dias`}</span></div><div class="lvl"><i style="width:${x.r?0:Math.max(4,Math.min(100,d/x.d*100))}%"></i></div>${x.r||d<=7?`<div class="acts">${x.r?'':`<button class="pill" data-a="gone" data-id="${k}">Acabou</button>`}<button class="pill" data-a="still" data-id="${k}">Ainda tem</button></div>`:`<button class="link sm" data-a="gone" data-id="${k}">Já acabou</button>`}</li>`}).join('')}</ul>`:`<div class="empty"><h2>Feche a primeira compra</h2><p class="mute">Em No mercado, marque o que pegou e toque em Fechar compra. O Chuchu calcula quanto cada item dura e avisa antes de faltar.</p><button class="go" data-a="tab" data-id="mercado">Ir para No mercado</button></div>`}
+// Conta e família
+const hora=t=>new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+const situacao=()=>conta.estado.falha=='rede'?'Sem internet. As mudanças sobem quando ela voltar.':conta.estado.falha?'Não consegui salvar agora. Tento de novo em instantes.':conta.estado.quando?`Tudo salvo às ${hora(conta.estado.quando)}.`:'Salvando…';
+const vConta=()=>{const e=conta.quem(),n=conta.estado.pessoas;return e?`<h2 class="q" style="margin-top:0">Conta da família</h2><p><b>${esc(e)}</b></p><p class="mute" id="sit">${situacao()}</p><p class="mute">${n>1?`${n} pessoas usam esta lista.`:'Só você usa esta lista.'}</p><div class="stack"><button class="go" data-a="convida">Convidar para a lista</button><button class="pill" data-a="codigo">Tenho um convite</button>${n>1?'<button class="pill" data-a="deixa">Separar minha lista</button>':''}<button class="pill" data-a="sai">Sair da conta</button></div>`:`<h2 class="q" style="margin-top:0">Conta da família</h2><p class="mute">Guarde a lista fora do celular e divida com quem mora com você.</p><div class="stack"><button class="go" data-a="conta" data-id="criar">Criar conta</button><button class="pill" data-a="conta" data-id="entrar">Já tenho conta</button></div>`};
+const ERROS={rede:'Sem internet. Tente de novo quando ela voltar.',invalid_credentials:'E-mail ou senha não conferem.',user_already_exists:'Esse e-mail já tem conta. Toque em Já tenho conta.',email_exists:'Esse e-mail já tem conta. Toque em Já tenho conta.',weak_password:'Essa senha é fácil de adivinhar. Use uma mais longa.',email_not_confirmed:'Falta confirmar o e-mail. Abra a mensagem que enviamos.',email_address_invalid:'Esse e-mail não parece certo. Confira.',validation_failed:'Esse e-mail não parece certo. Confira.',email_address_not_authorized:'O cadastro ainda não está aberto para esse e-mail.',signup_disabled:'O cadastro ainda não está aberto.',over_email_send_rate_limit:'Muitos cadastros agora. Tente de novo em uma hora.',over_request_rate_limit:'Muitas tentativas. Espere alguns minutos.',convite_invalido:'Esse convite não existe ou já venceu. Peça outro.',familia_cheia:'Essa lista já tem 8 pessoas.',sessao_acabou:'Sua entrada venceu. Entre de novo.',sem_conta:'Sua entrada venceu. Entre de novo.'};
+const erro=e=>ERROS[e?.codigo]||'Não deu certo agora. Tente de novo.';
+const fConta=modo=>{const c=modo=='criar';open(head(c?'Criar conta':'Entrar')+`<form id="fc" data-id="${modo}"><label class="lab" for="ce">E-mail</label><input class="field" id="ce" type="email" autocomplete="email" autocapitalize="none" required><label class="lab" for="cs">Senha</label><input class="field" id="cs" type="password" autocomplete="${c?'new-password':'current-password'}" required ${c?'aria-describedby="cd"':''}>${c?'<p class="mute sm" id="cd" style="margin-top:8px">Pelo menos 8 letras ou números. Anote: ainda não dá para recuperar a senha.</p>':''}<p class="err" id="er" role="alert"></p><button class="go" style="margin-top:10px">${c?'Criar conta':'Entrar'}</button></form><button class="pill" style="width:100%;margin-top:10px" data-a="conta" data-id="${c?'entrar':'criar'}">${c?'Já tenho conta':'Criar conta'}</button>${c?'<p class="mute sm" style="margin-top:12px">A lista, o valor do mês e como vocês comem ficam guardados na conta. <a class="link" href="privacidade.html">Como cuidamos dos seus dados</a></p>':''}`);$('ce').focus()};
+let tsinc,visto='',convite=null,resposta=null;
+const livre=()=>!D.open&&!/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName);
+const sinc=()=>conta.sincroniza({livre,
+ aplica(p){troca({...S,...p,step:4});U=null;$('toast').innerHTML='';tick();draw()},
+ escolhe:()=>new Promise(ok=>{resposta=ok;open(head('Qual lista você quer usar?')+'<p class="mute">Sua conta já tem uma lista, e este aparelho também. A outra será substituída.</p><button class="go" style="margin-top:18px" data-a="qual" data-id="conta">Usar a da conta</button><button class="pill" style="width:100%;margin-top:10px" data-a="qual" data-id="aqui">Usar a deste aparelho</button>')}),
+ mudou(){const e=$('sit');if(e)e.textContent=situacao();const v=conta.quem()+'|'+conta.estado.pessoas;if(v!=visto&&S.step>3&&S.tab=='ajustes'&&livre()){visto=v;draw()}if(conta.pendente()&&S.step>3)logo(6000)}});
+function logo(ms=1500){if(!conta.quem())return;clearTimeout(tsinc);tsinc=setTimeout(()=>{if(conta.pendente()||conta.estado.falha)sinc()},ms)}
+async function dentro(){D.close();conta.registra('abriu');if(S.step>3)conta.registra('montou_lista');await sinc();draw(1);if(convite)fConvite(convite);else say(conta.estado.falha?situacao():'Pronto, sua lista está salva na conta.')}
+const fConvite=(c='')=>open(head('Entrar na lista de alguém')+`<p class="mute">Você passa a usar a lista dessa pessoa. A sua lista atual será substituída.</p><form id="fv"><label class="lab" for="cv">Código do convite</label><input class="field" id="cv" maxlength="8" autocomplete="off" autocapitalize="characters" value="${esc(c)}"><p class="err" id="er" role="alert"></p><button class="go" style="margin-top:10px">Usar esta lista</button></form>`);
+async function ocupa(f,b){if(b.disabled)return;const t=b.textContent;b.disabled=true;b.textContent='Um instante…';try{await f()}catch(e){const x=$('er');if(x&&D.open)x.textContent=erro(e);else say(erro(e));if(!conta.quem()&&S.step>3)draw()}finally{b.disabled=false;b.textContent=t}}
+const confirma=(t,p,a,b)=>open(head(t)+`<p class="mute">${p}</p><p class="err" id="er" role="alert"></p><button class="go" style="margin-top:10px" data-a="${a}">${b}</button><button class="pill" style="width:100%;margin-top:10px" data-a="x">Voltar</button>`);
 function vAj(){
  const ios=/iphone|ipad/i.test(navigator.userAgent),solo=matchMedia('(display-mode:standalone)').matches||navigator.standalone;
  $('top').innerHTML=`<h1 class="big" style="margin-top:4px">Ajustes</h1><p class="sub">Mudou alguma resposta? Monte a lista de novo.</p>`;
- $('main').innerHTML=`<button class="go" data-a="mk">Mercados e entrega</button>`+qBud()+qDiet()+`<div style="margin-top:14px">${sw('promo','Aproveitar promoções','Usa os preços de oferta que você anotar')}${sw('rep','Repor o que acabou','O que foi consumido volta sozinho para a lista')}</div><div class="stack" style="margin-top:24px"><button class="go" data-a="rebuild">Montar lista de novo</button></div>${solo?'':instalar?`<h2 class="q">Chuchu na tela inicial</h2><button class="pill" style="width:100%" data-a="inst">Instalar no celular</button>`:ios?'<h2 class="q">Chuchu na tela inicial</h2><p class="mute">No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</p>':''}<h2 class="q">Seus dados</h2><p class="mute">Tudo fica só neste aparelho. Para trocar de celular, guarde uma cópia aqui e abra no outro.</p><div class="stack"><button class="pill" data-a="guarda">Guardar uma cópia</button><button class="pill" data-a="abre">Abrir uma cópia</button><input type="file" id="arq" accept="application/json,.json" hidden><button class="pill" data-a="reset">Apagar tudo e recomeçar</button></div>`}
+ $('main').innerHTML=vConta()+`<h2 class="q">Mercados</h2><button class="pill" style="width:100%" data-a="mk">Mercados e entrega</button>`+qBud()+qDiet()+`<div style="margin-top:14px">${sw('promo','Aproveitar promoções','Usa os preços de oferta que você anotar')}${sw('rep','Repor o que acabou','O que foi consumido volta sozinho para a lista')}</div><div class="stack" style="margin-top:24px"><button class="go" data-a="rebuild">Montar lista de novo</button></div>${solo?'':instalar?`<h2 class="q">Chuchu na tela inicial</h2><button class="pill" style="width:100%" data-a="inst">Instalar no celular</button>`:ios?'<h2 class="q">Chuchu na tela inicial</h2><p class="mute">No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.</p>':''}<h2 class="q">Seus dados</h2><p class="mute">${conta.quem()?'A lista está na sua conta e neste aparelho.':'Tudo fica só neste aparelho. Crie uma conta para não perder a lista, ou guarde uma cópia.'}</p><div class="stack"><button class="pill" data-a="guarda">Guardar uma cópia</button><button class="pill" data-a="abre">Abrir uma cópia</button><input type="file" id="arq" accept="application/json,.json" hidden><button class="pill" data-a="reset">Apagar tudo deste aparelho</button>${conta.quem()?'<button class="pill" data-a="apagaConta">Apagar minha conta</button>':''}<a class="link" style="display:flex;align-items:center;justify-content:center;min-height:44px" href="privacidade.html">Como cuidamos dos seus dados</a></div>`}
 const TAB={lista:['Lista','list',vLista],mercado:['No mercado','cart',vMerc],casa:['Em casa','home',vCasa],ajustes:['Ajustes','set',vAj]};
 function draw(top){
  const a=document.activeElement,k=a?.dataset?.a&&!a.closest('dialog')?`[data-a="${a.dataset.a}"]${a.dataset.id?`[data-id="${a.dataset.id}"]`:''}`:0;
@@ -96,7 +115,7 @@ const baixo=()=>S.b>=50&&(!S.biz||S.bb>=50);
 const A={
  next(){if(S.step==1&&!(S.b>=50)){say('Digite um valor a partir de R$ 50.');$('b').focus();return}
   if(S.step==2&&S.biz&&!(S.bb>=50)){say('Digite um valor a partir de R$ 50.');$('bb').focus();return}
-  if(++S.step>3){S.tab='lista';S.ctx='casa';S.m0=day();build('casa');if(S.biz)build('venda')}draw(1);$('main').focus()},
+  if(++S.step>3){S.tab='lista';S.ctx='casa';S.m0=day();build('casa');if(S.biz)build('venda');conta.registra('montou_lista')}draw(1);$('main').focus()},
  prev(){S.step--;draw(1)},
  bud(v){S.b=+v;draw()},ppl(v){S.ppl=Math.min(12,Math.max(1,S.ppl+ +v));draw()},bt(v){S.bt=v;draw()},
  diet(v){if(v=='tudo')S.diet=['tudo',...S.diet.filter(d=>d=='kid')];else{S.diet=S.diet.includes(v)?S.diet.filter(d=>d!=v):[...S.diet,v];const lim=['poucac','veg','vgn'];if(lim.includes(v))S.diet=S.diet.filter(d=>d==v||!lim.includes(d));if(v!='kid')S.diet=S.diet.filter(d=>d!='tudo');if(!S.diet.some(d=>d!='kid'))S.diet.unshift('tudo')}draw()},
@@ -122,23 +141,39 @@ const A={
  ck(id){const i=find(id);i.ok=i.ok?0:1;draw()},
  pr(id){const i=find(id),e=preco(id);open(head(esc(P(id).n))+`<p class="mute">Quanto está custando na prateleira?</p><form id="fp" data-id="${id}">${money('np','','Preço na prateleira')}<label class="sw" style="cursor:pointer"><span><b>Está em promoção</b><span class="mute">Vale por 7 dias e depois volta ao preço normal</span></span><input type="checkbox" id="pro" style="width:26px;height:26px;accent-color:var(--act)" ${e.pro?'checked':''}></label><p class="err" id="er" role="alert"></p><button class="go" style="margin-top:10px">Salvar preço</button></form>`);const t=$('np');t.inputMode='decimal';t.maxLength=8;t.value=pi(i).toFixed(2).replace('.',',');t.focus();t.select()},
  close(){if(!X().it.some(i=>i.ok)){say('Marque o que você já pegou.');return}
-  U=JSON.stringify(S);const c=X().como,r=fecha(),l=bud()-X().sp;S.tab='casa';draw(1);
+  U=JSON.stringify(S);const c=X().como,r=fecha(),l=bud()-X().sp;conta.registra('fechou_compra');S.tab='casa';draw(1);
   open(head('Compra fechada')+`<div class="vd ${l>=0?'ok':''}"><strong>${R(r.t)}</strong>${l>=0?`Rendeu! ${SB(l)} para o mês.`:`Passou ${R0(l)} do valor do mês.`}</div>${r.e?`<p>Inclui ${R(r.e)} de ${como(c)}.</p>`:''}${r.resta?`<p>${r.resta} ${r.resta>1?'itens continuam':'item continua'} na lista.</p>`:''}<button class="go" style="margin-top:18px" data-a="x">Ver o que tem em casa</button><button class="pill" style="width:100%;margin-top:10px" data-a="undoc">Desfazer</button>`)},
  undoc(){D.close();A.undo()},
  gone(k){const x=S.pan[k];act(()=>acabou(x),`${P(x.id).n} voltou para a lista.`)},
  still(k){const x=S.pan[k];act(()=>aindaTem(x),'Anotado. Pergunto de novo em alguns dias.')},
- rebuild(){if(!baixo()){say('Digite um valor a partir de R$ 50.');return}act(()=>{build('casa');if(S.biz)build('venda');S.tab='lista'},'Lista nova pronta.');$('main').scrollTop=0},
+ rebuild(){if(!baixo()){say('Digite um valor a partir de R$ 50.');return}act(()=>{build('casa');if(S.biz)build('venda');S.tab='lista'},'Lista nova pronta.');conta.registra('montou_lista');$('main').scrollTop=0},
  async inst(){const e=instalar;instalar=null;await e.prompt();draw()},
  guarda(){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.href=u;a.download='chuchu-copia.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),5e3);say('Cópia guardada nos seus arquivos.')},
  abre(){$('arq').click()},
- reset(){open(head('Apagar tudo?')+`<p class="mute">A lista, as compras e as respostas serão apagadas deste aparelho.</p><button class="go" style="margin-top:18px" data-a="wipe">Apagar e recomeçar</button><button class="pill" style="width:100%;margin-top:10px" data-a="x">Manter</button>`)},
- wipe(){D.close();troca(novo());U=null;achados=null;draw(1)}
+ reset(){open(head('Apagar tudo?')+`<p class="mute">A lista, as compras e as respostas serão apagadas deste aparelho.${conta.quem()?' Você sai da conta, e a lista continua salva nela.':''}</p><button class="go" style="margin-top:18px" data-a="wipe">Apagar e recomeçar</button><button class="pill" style="width:100%;margin-top:10px" data-a="x">Manter</button>`)},
+ async wipe(){if(conta.quem()){await sinc();await conta.sai()}if(D.open)D.close();troca(novo());U=null;achados=null;draw(1)},
+ conta:fConta,codigo(){fConvite()},
+ qual(q){const f=resposta;resposta=null;D.close();f?.(q=='conta')},
+ convida(_,b){ocupa(async()=>{await sinc();const c=await conta.convida(),u=location.href.split('#')[0]+'#convite='+c,t=`Vamos dividir a lista do mercado no Chuchu? Abra ${u} ou use o código ${c}. Vale por 2 dias.`;
+  open(head('Convide para a lista')+`<p class="mute">Quem usar este código vê e muda a mesma lista, inclusive o valor do mês.</p><p class="big" style="margin:16px 0;letter-spacing:.08em">${c}</p><p class="mute">Vale por 2 dias, para uma pessoa.</p><button class="go" style="margin-top:14px" data-a="manda" data-id="${esc(t)}">Enviar convite</button>`)},b)},
+ manda(t){if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard?.writeText(t).then(()=>{D.close();say('Convite copiado. Cole no WhatsApp.')},()=>say('Anote o código e envie para a pessoa.'))},
+ deixa(){confirma('Separar minha lista?','Você fica com uma cópia só sua. As outras pessoas continuam com a lista atual.','deixaSim','Separar minha lista')},
+ deixaSim(_,b){ocupa(async()=>{await conta.deixa();D.close();await sinc();draw(1);say('Agora esta lista é só sua.')},b)},
+ sai(){confirma('Sair da conta?','A lista continua neste aparelho e na sua conta, mas para de ser atualizada aqui.','saiSim','Sair da conta')},
+ saiSim(_,b){ocupa(async()=>{await conta.sai();D.close();draw(1);say('Você saiu da conta.')},b)},
+ apagaConta(){confirma('Apagar minha conta?',`Seu e-mail e sua senha serão apagados e não voltam. ${conta.estado.pessoas>1?'A lista continua com as outras pessoas.':'A lista guardada na conta também.'} A cópia deste aparelho continua aqui.`,'apagaSim','Apagar minha conta')},
+ apagaSim(_,b){ocupa(async()=>{await conta.apaga();D.close();draw(1);say('Conta apagada.')},b)}
 };
-document.addEventListener('click',e=>{if(e.target==D)return D.close();const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.id)});
+document.addEventListener('click',e=>{if(e.target==D)return D.close();const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.id,b)});
+D.addEventListener('close',()=>{const f=resposta;resposta=null;f?.(true);if(conta.pendente())logo()});
 document.addEventListener('input',e=>{const t=e.target;if(t.id=='b'||t.id=='bb'){t.value=t.value.replace(/\D/g,'');S[t.id]=+t.value;if(t.id=='b'){$('pp').textContent=pp();document.querySelectorAll('[data-a=bud]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.id==S.b))}save()}if(t.id=='loc'){S.loc=t.value;save()}if(t.id=='sq'){q=t.value;results()}});
 document.addEventListener('change',async e=>{const t=e.target;if(t.id=='f-ent')$('ent').hidden=!t.checked;
  if(t.id=='arq'&&t.files[0]){let o;try{o=JSON.parse(await t.files[0].text())}catch{}t.value='';if(!valido(o)){say('Esse arquivo não é uma cópia do Chuchu.');return}act(()=>{troca({...novo(),...o});tick()},'Cópia aberta.')}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,v=k=>num($('f-'+k).value);
+ if(f.id=='fc'){const m=$('ce').value.trim(),p=$('cs').value,c=f.dataset.id=='criar';$('er').textContent='';if(c&&p.length<8){$('er').textContent='Use pelo menos 8 letras ou números.';$('cs').focus();return}
+  ocupa(async()=>{if(c&&!await conta.cria(m,p)){open(head('Confirme seu e-mail')+'<p class="mute">Enviamos uma mensagem para você. Toque no link dela e depois volte aqui para entrar.</p><button class="go" style="margin-top:18px" data-a="conta" data-id="entrar">Já confirmei</button>');return}if(!c)await conta.entra(m,p);await dentro()},f.querySelector('.go'))}
+ if(f.id=='fv'){const c=$('cv').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!=8){$('er').textContent='O código tem 8 letras e números.';$('cv').focus();return}
+  ocupa(async()=>{await conta.aceita(c);convite=null;D.close();troca({...novo(),step:1});await sinc();draw(1);say(conta.estado.falha?situacao():'Pronto, vocês usam a mesma lista.')},f.querySelector('.go'))}
  if(f.id=='fp'){const p=num($('np').value);if(!p){$('er').textContent='Digite o preço.';$('np').focus();return}anota(f.dataset.id,p,$('pro').checked);D.close();draw();say('Preço anotado.')}
  if(f.id=='fm'){const n=$('f-n').value.trim();if(!n){$('er').textContent='Escreva o nome do mercado.';$('f-n').focus();return}
   const id=f.dataset.id||mercado(n),m=S.ms[id],ent=$('f-ent').checked?1:0;Object.assign(m,{n,go:v('go'),ent,taxa:v('taxa'),min:v('min'),livre:v('livre'),mais:Math.min(100,v('mais'))});
@@ -148,4 +183,10 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();instalar=e;if(S.st
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.step>3&&!D.open){const b=tick();if(b.length){draw();say(`${b.slice(0,2).join(' e ')}${b.length>2?` e mais ${b.length-2}`:''} ${b.length>1?'voltaram':'voltou'} para a lista.`)}}});
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valido(o))troca({...novo(),...o})}catch{}
 $('lado').innerHTML=LOGO;tick();draw();
+{const h=new URLSearchParams(location.hash.slice(1)),c=h.get('convite');if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+ if(/^[A-Z0-9]{8}$/.test(c||'')){convite=c;if(conta.quem())fConvite(c);else{fConta('criar');say('Crie uma conta ou entre para usar o convite.')}}
+ else if(h.get('access_token')){fConta('entrar');say('E-mail confirmado. Agora é só entrar.')}
+ else if(h.get('error'))say('Esse link venceu. Tente entrar ou criar a conta de novo.')}
+if(conta.quem()){sinc();conta.registra('abriu')}
+addEventListener('online',()=>sinc());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sinc()});setInterval(()=>{if(!document.hidden&&livre())sinc()},20000);
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});

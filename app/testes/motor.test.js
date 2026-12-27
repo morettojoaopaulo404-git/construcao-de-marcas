@@ -14,3 +14,10 @@ test('fechar compra soma a entrega e guarda o que foi comprado',()=>{const s=zer
 test('o que acaba volta para a lista, e "ainda tem" desfaz',()=>{const s=zera();for(const i of s.L.casa.it)i.ok=1;M.fecha();assert.equal(s.L.casa.it.length,0);const x=s.pan[0];x.at-=x.d;assert.equal(M.tick().length,1);assert.equal(s.L.casa.it.length,1);assert.equal(M.tick().length,0);M.aindaTem(x);assert.equal(s.L.casa.it.length,0);assert.ok(M.daysLeft(x)>0)});
 test('mês novo zera o gasto',()=>{const s=zera();s.L.casa.sp=500;s.m0-=31;M.tick();assert.equal(s.L.casa.sp,0)});
 test('cópia inválida é recusada',()=>{assert.ok(M.valido(JSON.parse(JSON.stringify(zera()))));for(const x of[null,{},[],{v:1},{...M.novo(),pan:[{id:'nada'}]}])assert.ok(!M.valido(x))});
+import {junta,parte,arruma,igual} from '../js/fusao.js';
+const copia=x=>JSON.parse(JSON.stringify(x));
+test('dois aparelhos: cada um muda uma coisa e nada se perde',()=>{const b=parte(zera()),a=copia(b),c=copia(b);a.L.casa.it.find(i=>i.id=='arroz').q=7;a.L.casa.it=a.L.casa.it.filter(i=>i.id!='banana');c.L.casa.it.push({id:'chocolate',q:2});c.b=1000;c.L.casa.sp=80;a.L.casa.sp=50;c.ms.m9={id:'m9',n:'X'};
+ const r=junta(b,a,c),q=id=>r.L.casa.it.find(i=>i.id==id)?.q;assert.deepEqual([q('arroz'),q('banana'),q('chocolate'),r.b,r.L.casa.sp,r.ms.m9.n],[7,undefined,2,1000,130,'X']);assert.ok(arruma(r));
+ const v=x=>[...x.L.casa.it].map(i=>i.id+i.q).sort();assert.deepEqual(v(junta(b,c,a)),v(r))});
+test('mudança contra exclusão mantém a mudança; mês virado não vira gasto negativo',()=>{const b=parte(zera()),a=copia(b),c=copia(b);a.L.casa.it.find(i=>i.id=='arroz').ok=1;c.L.casa.it=c.L.casa.it.filter(i=>i.id!='arroz');assert.ok(junta(b,a,c).L.casa.it.some(i=>i.id=='arroz'));assert.equal(junta(500,50,0,'sp'),50)});
+test('ordem das chaves não conta como mudança, e dado estragado é recusado',()=>{assert.ok(igual({a:1,b:[{c:1,d:2}]},{b:[{d:2,c:1}],a:1}));assert.equal(arruma({pan:[{id:'zzz'}]}),null);assert.equal(arruma({L:1}),null);const p=parte(zera());p.L.casa.mk='sumiu';assert.equal(arruma(p).L.casa.mk,null)});
