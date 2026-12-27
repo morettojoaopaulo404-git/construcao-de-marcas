@@ -51,10 +51,21 @@
 - Chuchu: existe o ChuChu TV (canal infantil); conferir no INPI. Tantinho: nada nas lojas.
 - Descartado: Ufa (existe a fintech Uffa).
 
+## Monetização (27/12/2026), em `monetizacao.html`
+Recomendação, ainda não aprovada:
+- Lista grátis. Primeiro provar que as famílias voltam, depois cobrar.
+- Renda principal: mercado de bairro parceiro (hipótese de R$ 199/mês). Depois: assinatura da família a R$ 39,90/ano.
+- "Chuchu para vender" (pequenos negócios): entrevistar 5 pessoas antes de programar.
+- Comissão só com acordo direto; anúncio de marcas só com escala.
+- Limites: oferta paga marcada como "Patrocinado", comparação nunca vendida, dados da família não vendidos.
+- Antes de divulgar ou cobrar: sair do GitHub Pages (as regras não permitem hospedar negócio nem receber senhas).
+- Custo fixo previsto: cerca de R$ 145/mês.
+
 ## A checar
+- Quanto um mercado de bairro pagaria, valor da consulta de preços e hospedagem nova.
 - Parecer de um agente de marcas sobre Chuchu nas classes 09, 35 e 42, e redes sociais.
 - Domínios .com.br: sem registro no Registro.br em 26/12/2026; confirmar ao comprar.
-- Cidade de lançamento, origem dos preços, quem paga e custos.
+- Cidade de lançamento e origem dos preços.
 
 A análise completa (nomes, logos, oceano azul e SWOT) está em `index.html`.
 O logotipo usa a fonte Gabarito, convertida em curvas.
