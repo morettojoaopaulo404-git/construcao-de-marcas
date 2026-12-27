@@ -9,7 +9,7 @@ Nome escolhido em 26/12/2026, depois de Cabe (já existe um app de finanças) e 
 **Respostas da marca:** "Sobram R$ 56. Rendeu pra chuchu!", "Deu certinho", "Passou R$ 24".
 
 ## Identidade
-- **Personagem:** um chuchu que sorri quando a compra dá e fica triste quando passa. O rosto tem só olhos e boca; a dobrinha do legume fica na base do corpo.
+- **Personagem:** um chuchu que sorri quando a compra dá e fica triste quando passa. O rosto tem só olhos e um sorriso de boca aberta; a dobrinha do legume fica na base do corpo.
 - **Logo:** "chuchu" em letra Modak, em uma linha ou empilhado (chu/chu). Arquivos em `projeto-app-mercado/logos/chuchu/`, em curvas.
 - **Cores:** Chuchu `#C5E86C` (dona), Casca `#12391F` (texto e botões), Goiaba `#FFA6B8` (ofertas e dicas), branco.
 - **Letra do app:** Gabarito.
