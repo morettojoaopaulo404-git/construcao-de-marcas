@@ -1,9 +1,9 @@
-// Teste de ponta a ponta. Uso: node testes/tela.mjs [pasta para as imagens]
+// Teste de ponta a ponta. Uso: node testes/tela.mjs [pasta para as imagens]. Para testar outro servidor: URL_APP=http://localhost:8787/
 import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import {createRequire} from 'node:module';import assert from 'node:assert/strict';
 const {chromium}=createRequire(import.meta.url)('playwright');
 const raiz=new URL('..',import.meta.url).pathname,out=process.argv[2],T={html:'text/html',js:'text/javascript',css:'text/css',png:'image/png',woff2:'font/woff2',webmanifest:'application/manifest+json'};
 const srv=createServer(async(q,r)=>{const f=new URL(q.url,'http://x').pathname.replace(/\/$/,'/index.html');try{const d=await readFile(raiz+f);r.writeHead(200,{'content-type':T[f.split('.').pop()]||'text/plain'});r.end(d)}catch{r.writeHead(404);r.end()}}).listen(0);
-await new Promise(r=>srv.once('listening',r));const url=`http://localhost:${srv.address().port}/`;
+await new Promise(r=>srv.once('listening',r));const url=process.env.URL_APP||`http://localhost:${srv.address().port}/`;
 const loja=(name,lat,road)=>({name,lat:String(lat),lon:'-43.935',category:'shop',address:{road}});
 const LOJAS=[loja('Mercado Longe',-19.95,'Rua B'),loja('Mercado <b>Perto</b>',-19.931,'Rua A'),loja('Mercado Meio',-19.94,'Rua C')];
 const b=await chromium.launch(),erros=[];

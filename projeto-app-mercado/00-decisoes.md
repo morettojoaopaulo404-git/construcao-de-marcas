@@ -61,8 +61,13 @@ Recomendação, ainda não aprovada:
 - Antes de divulgar ou cobrar: sair do GitHub Pages (as regras não permitem hospedar negócio nem receber senhas).
 - Custo fixo previsto: cerca de R$ 145/mês.
 
+## Hospedagem nova (27/12/2026)
+- Escolha: Cloudflare. Arquivos do app grátis e sem limite de visitas; publica sozinho a partir do GitHub.
+- Preparado e testado em simulação. Falta: app na `main`, conta no Cloudflare, conferir no ar, desligar o GitHub Pages.
+- Endereço grátis (workers.dev) só para teste, segundo o próprio Cloudflare; domínio próprio antes de cobrar.
+
 ## A checar
-- Quanto um mercado de bairro pagaria, valor da consulta de preços e hospedagem nova.
+- Quanto um mercado de bairro pagaria, valor da consulta de preços.
 - Parecer de um agente de marcas sobre Chuchu nas classes 09, 35 e 42, e redes sociais.
 - Domínios .com.br: sem registro no Registro.br em 26/12/2026; confirmar ao comprar.
 - Cidade de lançamento e origem dos preços.
