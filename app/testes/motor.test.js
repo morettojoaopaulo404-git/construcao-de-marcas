@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as M from '../js/motor.js';
+const zera=(o={})=>{M.troca({...M.novo(),step:4,m0:M.day(),...o});M.build('casa');return M.S};
+const merc=(id,o)=>M.S.ms[id]={id,n:id,go:0,ent:0,taxa:0,min:0,livre:0,mais:0,...o};
+test('a lista sempre cabe no valor, em todas as dietas',()=>{for(const b of[80,200,500,900,1600,3000])for(const ppl of[1,3,6,12])for(const diet of[['tudo'],['vgn','glu'],['lac','kid','pro'],['veg'],['poucac','acu']]){zera({b,ppl,diet});assert.ok(M.left()>=0,`${b} ${ppl} ${diet}`)}});
+test('dieta é respeitada',()=>{const s=zera({diet:['vgn','glu'],b:3000});const t=s.L.casa.it.flatMap(i=>M.P(i.id).t);for(const x of['car','lac','ovo','ani','glu'])assert.ok(!t.includes(x),x)});
+test('entrega: taxa, grátis acima, mínimo e preço mais alto',()=>{
+ const m={go:10,ent:1,taxa:15,min:100,livre:500,mais:10};
+ assert.equal(M.extra(m,'ir',300),10);assert.equal(M.extra(m,'ent',300),45);assert.equal(M.extra(m,'ent',500),50);assert.equal(M.extra(m,'ent',0),0);assert.equal(M.extra(null,'ent',50),0)});
+test('compara ir e receber em casa e põe o mais barato primeiro',()=>{const s=zera();merc('m1',{go:20,ent:1,taxa:9});merc('m2',{go:5});const o=M.opcoes();assert.deepEqual(o.map(x=>x.m.id+x.como),['m2ir','m1ent','m1ir']);s.ms.m1.min=99999;assert.equal(M.opcoes().at(-1).como,'ent');assert.ok(M.opcoes().at(-1).falta>0)});
+test('a entrega entra no valor do mês, e montar ou ajustar continua cabendo',()=>{const s=zera();const a=M.left();merc('m1',{ent:1,taxa:30,mais:15});Object.assign(s.L.casa,{mk:'m1',como:'ent'});assert.ok(M.left()<a-30);M.fit();assert.ok(M.left()>=0);M.build('casa');assert.ok(M.left()>=0)});
+test('preço anotado vale no mercado certo; oferta vence e volta ao normal',()=>{const s=zera();merc('m1');merc('m2');s.L.casa.mk='m1';M.anota('arroz',25);assert.deepEqual([M.preco('arroz').p,M.preco('arroz').de],[25,'aqui']);assert.equal(M.preco('arroz','m2').de,'outro');M.anota('arroz',18,1);assert.equal(M.preco('arroz').pro,1);assert.equal(M.preco('arroz','m2').p,25);s.promo=0;assert.equal(M.preco('arroz').p,25);s.promo=1;s.pm.m1.arroz.at-=7;assert.equal(M.preco('arroz').p,25);M.anota('cafe',20,1);s.pm.m1.cafe.at-=8;assert.equal(M.preco('cafe').de,'estimativa')});
+test('fechar compra soma a entrega e guarda o que foi comprado',()=>{const s=zera();merc('m1',{ent:1,taxa:12});Object.assign(s.L.casa,{mk:'m1',como:'ent'});s.L.casa.it[0].ok=1;const v=M.pi(s.L.casa.it[0])*s.L.casa.it[0].q,n=s.L.casa.it.length,r=M.fecha();assert.ok(Math.abs(s.L.casa.sp-v-12)<1e-9);assert.equal(r.resta,n-1);assert.equal(s.pan.length,1)});
+test('o que acaba volta para a lista, e "ainda tem" desfaz',()=>{const s=zera();for(const i of s.L.casa.it)i.ok=1;M.fecha();assert.equal(s.L.casa.it.length,0);const x=s.pan[0];x.at-=x.d;assert.equal(M.tick().length,1);assert.equal(s.L.casa.it.length,1);assert.equal(M.tick().length,0);M.aindaTem(x);assert.equal(s.L.casa.it.length,0);assert.ok(M.daysLeft(x)>0)});
+test('mês novo zera o gasto',()=>{const s=zera();s.L.casa.sp=500;s.m0-=31;M.tick();assert.equal(s.L.casa.sp,0)});
+test('cópia inválida é recusada',()=>{assert.ok(M.valido(JSON.parse(JSON.stringify(zera()))));for(const x of[null,{},[],{v:1},{...M.novo(),pan:[{id:'nada'}]}])assert.ok(!M.valido(x))});

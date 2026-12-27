@@ -1,0 +1,14 @@
+# Chuchu, primeira versão
+
+App que abre no navegador, pode ser instalado no celular e funciona sem internet. Não precisa de montagem: é só servir esta pasta.
+
+- `js/motor.js`: regras (lista, preços por mercado, entrega, reposição)
+- `js/telas.js`: telas
+- `js/lugares.js`: busca de mercados no OpenStreetMap
+- `js/catalogo.js`: produtos e preços estimados
+
+Ver no computador: `python3 -m http.server` nesta pasta. Testes: `npm test` (regras) e `npm run tela` (navegador, precisa do Playwright).
+
+A cada publicação, mude a versão em `sw.js`. O serviço público do OpenStreetMap serve para pouco uso; antes de divulgar, troque por um serviço contratado.
+
+Fonte Gabarito: licença SIL OFL.

@@ -27,8 +27,8 @@ Nome escolhido em 26/12/2026, depois de Cabe (já existe um app de finanças) e 
 - Preços, ofertas, mercados, quantidades e durações são de exemplo.
 
 ## A checar
-- INPI: em 26/12/2026 a consulta pública estava fora do ar. Atenção ao ChuChu TV, canal infantil internacional.
-- Domínio: chuchu.com.br tem dono; prachuchu.com.br e chuchuapp.com.br sem registro na consulta.
+- INPI: consulta de 27/12/2026 em `projeto-app-mercado/00-decisoes.md`. Falta parecer de um agente de marcas.
+- Domínio: chuchuapp.com.br sem registro em 27/12/2026; chuchu.com.br tem dono.
 - Redes sociais.
 - Teste com pessoas reais.
 - Fonte de preços e ofertas por cidade.

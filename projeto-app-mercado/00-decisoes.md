@@ -8,6 +8,24 @@
 - Logo e personagem: `logos/chuchu/`. Os SVGs soltos em `logos/` são da proposta anterior.
 - Marca completa e protótipo: `prototipos/chuchu/`.
 
+## Primeira versão do app (27/12/2026), em `app/`
+- Mercados reais por localização ou bairro, pelo OpenStreetMap.
+- Transporte, taxa de entrega, pedido mínimo, entrega grátis e acréscimo nos produtos entram na conta. Quem informa é a pessoa.
+- Preços: estimativa de partida, corrigida pela pessoa, com memória por mercado e ofertas de 7 dias.
+- Ainda não tem: conta para entrar, preços e ofertas automáticos, medição de uso.
+
+## Fontes de preço por região
+- Preço Melhor (precomelhor.com.br): anuncia 19 mil supermercados e API a R$ 0,01 por código de barras depois de 100 grátis. O site recusou acesso automático e pede contato para parceria.
+- Menor Preço (Paraná): respondeu com dados embaralhados ao acesso automático. Só com acordo oficial.
+- Taxa de entrega: nenhuma base encontrada.
+
+## Marca e domínio (consulta de 27/12/2026)
+- INPI, busca por "chuchu": 58 processos. Nenhum registro em vigor só com a palavra Chuchu; os antigos estão extintos ou arquivados.
+- Em vigor e mais próximos: Meu Chuchu (classe 35 e 31), ChuChu Rocket, da SEGA (classe 09 e 41), Chuchurros (30, 35 e 43), Chuchuchic (25 e 35).
+- Em andamento: Chuchulha (classe 42), Chuchu Beleza (classe 43).
+- Barato pra Chuchu (classe 38) foi indeferido.
+- chuchuapp.com.br: sem registro. Também sem registro: prachuchu.com.br, appchuchu.com.br, chuchu.app.br. Com dono: chuchu.com.br, chuchuapp.com.
+
 ## Proposto
 - Posição: lista pronta a partir do dinheiro disponível, sem exigir histórico.
 
@@ -26,7 +44,7 @@
 - Descartado: Ufa (existe a fintech Uffa).
 
 ## A checar
-- INPI e redes sociais para o nome escolhido.
+- Parecer de um agente de marcas sobre Chuchu nas classes 09, 35 e 42, e redes sociais.
 - Domínios .com.br: sem registro no Registro.br em 26/12/2026; confirmar ao comprar.
 - Cidade de lançamento, origem dos preços, quem paga e custos.
 
