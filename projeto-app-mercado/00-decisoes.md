@@ -12,7 +12,14 @@
 - Mercados reais por localização ou bairro, pelo OpenStreetMap.
 - Transporte, taxa de entrega, pedido mínimo, entrega grátis e acréscimo nos produtos entram na conta. Quem informa é a pessoa.
 - Preços: estimativa de partida, corrigida pela pessoa, com memória por mercado e ofertas de 7 dias.
-- Ainda não tem: conta para entrar, preços e ofertas automáticos, medição de uso.
+- Ainda não tem: preços e ofertas automáticos.
+
+## Conta e lista em família (27/12/2026)
+- Banco próprio na Supabase, projeto `chuchu`, São Paulo, plano gratuito, separado dos outros projetos. Estrutura em `banco/`.
+- Conta é opcional. Convite de 8 letras e números, vale 2 dias e serve para uma pessoa; até 8 pessoas por lista.
+- Medição: só abriu, montou lista e fechou compra, uma vez por dia. Resumo por mês em `private.uso_por_mes`.
+- Falta: liberar o cadastro no painel (hoje exige confirmação por e-mail, que o plano atual só envia para a equipe), serviço de e-mail próprio, recuperação de senha e contato de quem responde pelos dados na página de privacidade.
+- No plano gratuito, o banco pode ser pausado se ficar sem uso.
 
 ## Fontes de preço por região
 - Preço Melhor (precomelhor.com.br): anuncia 19 mil supermercados e API a R$ 0,01 por código de barras depois de 100 grátis. O site recusou acesso automático e pede contato para parceria.

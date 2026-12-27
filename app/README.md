@@ -5,6 +5,7 @@ App que abre no navegador, pode ser instalado no celular e funciona sem internet
 - `js/motor.js`: regras (lista, preços por mercado, entrega, reposição)
 - `js/telas.js`: telas
 - `js/lugares.js`: busca de mercados no OpenStreetMap
+- `js/conta.js` e `js/fusao.js`: conta, família e união das mudanças de dois aparelhos (banco em `../banco/`)
 - `js/catalogo.js`: produtos e preços estimados
 
 Ver no computador: `python3 -m http.server` nesta pasta. Testes: `npm test` (regras) e `npm run tela` (navegador, precisa do Playwright).
