@@ -1,0 +1,1 @@
+{"name":"chuchu","private":true,"type":"module","scripts":{"test":"node --test testes/motor.test.js testes/conta.test.js","tela":"node testes/tela.mjs"}}

@@ -1,0 +1,7 @@
+// Publica só a pasta app/ no Cloudflare. O nome precisa ser igual ao do projeto lá.
+{
+  "name": "chuchu",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./app" },
+  "preview_urls": false
+}
