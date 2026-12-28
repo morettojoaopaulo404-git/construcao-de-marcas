@@ -12,6 +12,8 @@ Ver no computador: `python3 -m http.server` nesta pasta. Testes: `npm test` (reg
 
 ## Publicar
 
+No ar: https://chuchu.newapplication.workers.dev/
+
 O arquivo `../wrangler.jsonc` publica só esta pasta no Cloudflare (Workers, arquivos estáticos). `_headers` define regras de segurança e `.assetsignore` deixa testes e textos internos de fora.
 
 1. No Cloudflare, Workers & Pages, Create application, GitHub, escolher este repositório.

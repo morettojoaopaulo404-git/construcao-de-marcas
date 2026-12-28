@@ -63,7 +63,8 @@ Recomendação, ainda não aprovada:
 
 ## Hospedagem nova (27/12/2026)
 - Escolha: Cloudflare. Arquivos do app grátis e sem limite de visitas; publica sozinho a partir do GitHub.
-- Preparado e testado em simulação. Falta: app na `main`, conta no Cloudflare, conferir no ar, desligar o GitHub Pages.
+- No ar em https://chuchu.newapplication.workers.dev/ desde 28/12/2026, publicado a partir da `main`. Cadastro, lista, mercados e uso sem internet conferidos.
+- Falta: desligar o GitHub Pages e confirmar que uma mudança na `main` publica sozinha.
 - Endereço grátis (workers.dev) só para teste, segundo o próprio Cloudflare; domínio próprio antes de cobrar.
 
 ## A checar
