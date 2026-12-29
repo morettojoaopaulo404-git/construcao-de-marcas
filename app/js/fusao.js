@@ -1,6 +1,8 @@
 // Junta as mudanças de dois aparelhos a partir da última versão em comum.
 import {valido,novo} from './motor.js';
-export const PARTES=['b','ppl','diet','biz','bt','bb','promo','rep','m0','L','pan','cus','k','ms','pm'];
+export const PARTES=['b','ppl','diet','biz','bt','bb','promo','rep','m0','L','pan','cus','k','ms','pm','hist','rec'];
+// Um aparelho com o app antigo não manda as partes novas: isso não é apagar.
+export const completa=(deles,cru,base)=>{for(const k of['hist','rec'])if(!(k in cru)&&base?.[k])deles[k]=base[k];return deles};
 export const parte=s=>JSON.parse(JSON.stringify(Object.fromEntries(PARTES.map(k=>[k,s[k]]))));
 export const texto=v=>JSON.stringify(v,(_,x)=>x&&typeof x=='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
 export const igual=(a,b)=>texto(a)===texto(b);

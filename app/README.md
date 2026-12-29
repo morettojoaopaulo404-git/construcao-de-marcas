@@ -4,9 +4,11 @@ App que abre no navegador, pode ser instalado no celular e funciona sem internet
 
 - `js/motor.js`: regras (lista, preços por mercado, entrega, reposição)
 - `js/telas.js`: telas
-- `js/lugares.js`: busca de mercados no OpenStreetMap
+- `js/lugares.js`: mercados por perto, com a base de `mercados/`; o OpenStreetMap só acha o bairro escrito
 - `js/conta.js` e `js/fusao.js`: conta, família e união das mudanças de dois aparelhos (banco em `../banco/`)
-- `js/catalogo.js`: produtos e preços estimados
+- `js/catalogo.js`: produtos, validade e preços estimados
+- `js/receitas.js`: receitas e dicas
+- `mercados/`: 92 mil lugares do Brasil (Overture Maps), um arquivo por região. Para atualizar: `python ferramentas/mercados.py <versão>`
 
 Ver no computador: `python3 -m http.server` nesta pasta. Testes: `npm test` (regras) e `npm run tela` (navegador, precisa do Playwright).
 

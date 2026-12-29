@@ -1,5 +1,5 @@
 // Conta e família. O app funciona sem isso; com conta, a lista fica salva e pode ser dividida.
-import {parte,junta,igual,arruma} from './fusao.js';
+import {parte,junta,igual,arruma,completa} from './fusao.js';
 import {S} from './motor.js';
 // Chave pública: pode ficar no app. Quem protege os dados são as regras do banco (pasta banco/).
 const URLB='https://nvarfcfusioxmoiuisoe.supabase.co',CHAVE='sb_publishable_zlj7GenD191PKgeevnJYvw_eGphAtmQ',K='chuchu-conta',KB='chuchu-base';
@@ -48,6 +48,7 @@ async function volta({aplica,livre,escolhe}){
   if(base&&base.id!=f.id)base=null;
   const deles=f.dados?arruma(f.dados):null;
   if(f.dados&&!deles)throw new Erro('dados',0);
+  if(deles)completa(deles,f.dados,base?.dados||parte(S));
   if(!base&&deles){
    // Primeira vez neste aparelho: a lista da conta e a daqui não têm versão em comum.
    if(S.step>3&&!igual(parte(S),deles)&&escolhe){if(!await escolhe()){base={id:f.id,dados:deles};guardaBase();continue}}
@@ -62,3 +63,8 @@ async function volta({aplica,livre,escolhe}){
  throw new Erro('disputa',409)}
 // Medição: só o tipo e o dia, uma vez por dia.
 export async function registra(tipo){if(!ses)return;const d=new Date().toISOString().slice(0,10),k='chuchu-uso',u=le(k)||{};if(u[tipo]==d+ses.email)return;try{await chama('uso',{corpo:{tipo}})}catch(e){if(e.status!=409)return}poe(k,{...le(k),[tipo]:d+(ses?.email||'')})}
+
+// Preços divididos entre famílias. Vai só mercado, produto, preço e dia; quem mandou não aparece para ninguém.
+export async function mandaPrecos(){if(!ses||!S.fila?.length)return;const F=S.fila.slice(0,80);await chama('rpc/anotar_precos',{corpo:{itens:F}});S.fila=S.fila.filter(x=>!F.includes(x))}
+export async function vePrecos(mercados){if(!ses||!mercados.length)return null;const L=await chama('rpc/ver_precos',{corpo:{mercados}}),r={};for(const x of L||[])(r[x.mercado]??={})[x.produto]={p:+x.preco,n:x.familias,at:Math.floor(Date.parse(x.dia+'T00:00:00Z')/864e5)};return r}
+export const esquecePrecos=()=>chama('rpc/esquecer_precos',{corpo:{}});
