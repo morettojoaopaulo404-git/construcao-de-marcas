@@ -1,9 +1,12 @@
-// Publica só a pasta app/ no Cloudflare. O nome precisa ser igual ao do projeto lá.
+// Publica a pasta app/ e a função servidor/ no Cloudflare. O nome precisa ser igual ao do projeto lá.
+// Segredo a cadastrar no painel antes de publicar: BANCO_URL (endereço do Neon com o papel chuchu_app).
 {
   "name": "chuchu",
+  "main": "servidor/index.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./app" },
+  "assets": { "directory": "./app", "run_worker_first": ["/api/*"] },
+  "observability": { "enabled": true },
   "preview_urls": false,
-  // O Cloudflare testa cada versão antes de ir ao ar e exige este trecho. Vazio: o app não usa segredos nem banco dele.
+  // O Cloudflare testa cada versão antes de ir ao ar e exige este trecho.
   "previews": {}
 }
