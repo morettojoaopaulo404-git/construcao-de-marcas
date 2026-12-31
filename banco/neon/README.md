@@ -1,6 +1,6 @@
 # Chuchu no Neon
 
-Situação: código pronto e testado em Postgres comum e no navegador. Nada criado no Neon, nada publicado.
+Situação: no ar com o Neon desde 2026-12-31. O Supabase ficou intacto como volta. Os passos abaixo ficam como registro.
 
 - `00_base.sql`: contas, sessões, limite de tentativas e papéis. As migrações `001` e `002` entram depois, sem mudança.
 - `../../servidor/index.js`: função do Cloudflare que atende `/api/` no mesmo endereço do app e fala com o banco.
