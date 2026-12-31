@@ -82,5 +82,8 @@ v_moida|Carne moída|1 kg|36.9|c|9|1|7|@lan|
 v_queijo|Queijo fatiado|1 kg|47.9|l|3|1|8|@lan|
 v_alface|Alface e tomate|1 kg|8.9|h|8|1|4|@lan|
 v_emb|Embalagem para lanche|100 un|34.9|e|2|1|15|@lan|`;
+// Quantos dias o alimento aguenta em casa. Alface: Embrapa. Carnes cruas na geladeira: FDA (EUA). Os outros são estimativas.
+const VALIDADE={alface:5,banana:6,tomate:7,cenoura:14,laranja:14,maca:20,batata:20,cebola:30,pao:2,paoforma:7,queijo:10,frango:2,coxa:2,moida:2,linguica:2,bife:3,acem:3,v_frango:2,v_coxa:2,v_moida:2,v_acem:3,v_leg:7,v_alface:4,v_pao:5};
+export const CONGELA=['frango','coxa','moida','linguica','bife','acem','v_frango','v_coxa','v_moida','v_acem','pao','paoforma','v_pao'];
 export const PRODUTOS={};
-for(const l of TABELA.split('\n')){const[id,n,u,p,c,q,pr,d,t,alt]=l.split('|');PRODUTOS[id]={id,n,u,p:+p,c,q:+q,pr:+pr,d:+d,t:t?t.split(' '):[],alt}}
+for(const l of TABELA.split('\n')){const[id,n,u,p,c,q,pr,d,t,alt]=l.split('|');PRODUTOS[id]={id,n,u,p:+p,c,q:+q,pr:+pr,d:+d,t:t?t.split(' '):[],alt,v:VALIDADE[id]}}

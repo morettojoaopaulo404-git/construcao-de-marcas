@@ -63,8 +63,18 @@ Recomendação, ainda não aprovada:
 
 ## Hospedagem nova (27/12/2026)
 - Escolha: Cloudflare. Arquivos do app grátis e sem limite de visitas; publica sozinho a partir do GitHub.
-- Preparado e testado em simulação. Falta: app na `main`, conta no Cloudflare, conferir no ar, desligar o GitHub Pages.
+- No ar em https://chuchu.newapplication.workers.dev/ desde 28/12/2026, publicado a partir da `main`. Cadastro, lista, mercados e uso sem internet conferidos.
+- GitHub Pages: desligado em 28/12/2026, mas voltou a publicar a branch de trabalho (visto em 29/12). Desligar de novo. Falta confirmar que uma mudança na `main` publica sozinha.
 - Endereço grátis (workers.dev) só para teste, segundo o próprio Cloudflare; domínio próprio antes de cobrar.
+
+## Versão chuchu-5 (29/12/2026)
+- Localização: o Tenda de Jaú não existia no OpenStreetMap. A base agora é a Overture Maps (dados abertos, uso comercial permitido), servida junto com o app. O Tenda (Av. João Ferraz Neto, 980) aparece em primeiro para quem está lá.
+- Validade: alface até 5 dias (Embrapa). Frango e carne moída 1 a 2 dias na geladeira, bifes 3 a 5, comida pronta 3 a 4 dias ou 2 a 3 meses no freezer (tabela da FDA). Os outros prazos são estimativas.
+- Consumo e compra em partes, feira livre com dias, compra sem lista, comparativo do mês, receitas, dicas, divisão da compra em dois mercados.
+- Preços entre famílias: opção desligada por padrão, sem nome, só o preço do meio. Tabela em `banco/002_precos_das_familias.sql`. Dado anonimizado sai da LGPD (art. 12), mas o banco guarda qual lista mandou, então tratamos como dado pessoal: aviso, escolha e exclusão. Revisar com advogado antes de divulgar.
+- Preços da internet: não copiar sites de mercados sem autorização. Caminhos: parceria com o mercado, serviço pago de preços, leitura da nota fiscal pela própria pessoa. Não achamos serviço oficial de preços em São Paulo.
+- Assinatura, proposta: continuam grátis lista, feira, validade, consumo e preços das famílias. Pagos: histórico de mais de 3 meses e relatórios, leitura da nota fiscal, alerta de preço, custo por receita e "Chuchu para vender". Nada está bloqueado hoje.
+- Lojas: Google Play cobra US$ 25 uma vez e pede teste com 12 pessoas por 14 dias em conta pessoal nova. A Apple recusa site apenas embrulhado como app (regra 4.2). Ordem: domínio, recuperação de senha, 50 famílias usando, Google Play, Apple.
 
 ## A checar
 - Quanto um mercado de bairro pagaria, valor da consulta de preços.

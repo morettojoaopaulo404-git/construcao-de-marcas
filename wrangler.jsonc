@@ -3,5 +3,7 @@
   "name": "chuchu",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./app" },
-  "preview_urls": false
+  "preview_urls": false,
+  // O Cloudflare testa cada versão antes de ir ao ar e exige este trecho. Vazio: o app não usa segredos nem banco dele.
+  "previews": {}
 }
