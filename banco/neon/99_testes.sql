@@ -1,0 +1,22 @@
+-- Confere no formato do Neon: entrar, dividir a lista, isolamento e apagar conta.
+insert into login.usuarios (id,email) values ('00000000-0000-0000-0000-000000000001','a@x'),('00000000-0000-0000-0000-000000000002','b@x'),('00000000-0000-0000-0000-000000000003','c@x');
+create temp table t (k text, v text); grant all on t to authenticated;
+create function pg_temp.eu(n int) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('sub','00000000-0000-0000-0000-00000000000'||n)::text, false) $$;
+grant usage on schema public to authenticated;
+set role authenticated;
+select pg_temp.eu(1); select public.entrar();
+update public.familias set dados='{"a":1}'; insert into t select 'cod', public.convidar();
+insert into public.uso(tipo) values('abriu');
+select pg_temp.eu(3); select public.entrar();
+do $$ begin assert (select count(*) from public.familias)=1 and (select dados is null from public.familias), 'c viu a lista de a'; end $$;
+select pg_temp.eu(2); select public.aceitar((select v from t where k='cod'));
+do $$ begin assert (select dados->>'a' from public.familias)='1' and (select count(*) from public.membros)=2, 'b não entrou na lista'; end $$;
+select public.anotar_precos(jsonb_build_array(jsonb_build_object('m','0123456789ab','i','arroz','p',5.5,'d',current_date-date '1970-01-01')));
+select pg_temp.eu(3);
+do $$ begin assert (select preco from public.ver_precos(array['0123456789ab']))=5.5, 'preço não dividido'; end $$;
+select pg_temp.eu(1); select public.apagar_conta();
+reset role;
+do $$ begin assert (select count(*) from login.usuarios)=2 and (select count(*) from public.membros)=2, 'conta não apagada'; end $$;
+set role anonymous;
+do $$ begin perform 1 from public.familias; raise exception 'aberto demais'; exception when insufficient_privilege then null; end $$;
+reset role;
